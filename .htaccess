@@ -1,0 +1,23 @@
+Options -Indexes
+Options +FollowSymLinks
+
+RewriteEngine On
+
+# If running in a subfolder like /cse370project/, comment out the line below
+# and uncomment the RewriteBase line:
+# RewriteBase /cse370project
+
+# Redirect to HTTPS (uncomment in production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block direct access to sensitive directories
+RewriteRule ^sql/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+
+# Allow normal files and directories to pass through
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# PHP file handling — send everything else through index
+# (leave this section as-is for standard PHP projects)
